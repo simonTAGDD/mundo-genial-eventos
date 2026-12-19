@@ -1,0 +1,14 @@
+SERVICIO: Parques Humano
+Carpeta: assets/parques/
+
+FOTOS (obligatorias las 1 y 2; puedes poner todas las que quieras, hasta 40):
+  parques-1.jpg   <- es la portada de la tarjeta del catalogo (y sale en la galeria visual si aplica)
+  parques-2.jpg
+  parques-3.jpg
+  parques-4.jpg ... parques-40.jpg   (aparecen solas, siempre numeradas seguidas)
+
+VIDEOS (opcional, formato MP4, hasta 10):
+  parques-video-1.mp4
+  parques-video-2.mp4 ...
+
+Consejo: fotos de ~1600 px de ancho y menos de 400 KB; videos MP4 (H.264) de menos de 25 MB.

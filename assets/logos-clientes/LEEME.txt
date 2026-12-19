@@ -1,0 +1,51 @@
+Logos de clientes. Formato PNG con fondo transparente o blanco, horizontales y recortados.
+Si un logo no esta, la pagina muestra el nombre de la empresa.
+
+NOMBRE DEL ARCHIVO  ->  EMPRESA
+  super-ricas.png  ->  Super Ricas
+  nexa-bpo.png  ->  NEXA BPO (Para Universal Group)
+  farmalogica.png  ->  Farmalógica
+  sanmartin.png  ->  Sanmartín Fundación Universitaria
+  empacor.png  ->  Empacor S.A. Empaques Corrugados
+  unicolmayor.png  ->  Universidad Colegio Mayor de Cundinamarca
+  procolombia.png  ->  ProColombia
+  pepsico.png  ->  Pepsico (Para Universal Group)
+  unidossis.png  ->  Unidossis
+  grupo-recordar.png  ->  Recordar (Grupo Recordar)
+  fepco.png  ->  FEPCO
+  boccherini.png  ->  Boccherini
+  brinks.png  ->  Brinks
+  harinera-del-valle.png  ->  Harinera del Valle (hv)
+  usb.png  ->  Universidad de San Buenaventura
+  minenergia.png  ->  Ministerio de Minas y Energía
+  coexco.png  ->  Coexco
+  concrelab.png  ->  Concrelab
+  kelab-analitica.png  ->  Kelab Analítica
+  meditrack.png  ->  Meditrack (Calibraciones &amp; Calificaciones)
+  abamia-labs.png  ->  Abamia Labs
+  grupo-atlas.png  ->  Grupo Atlas
+  bimbo-panettiere.png  ->  Bimbo Panettiere
+  artecma.png  ->  Artecma
+  alfasafe.png  ->  AlfaSafe
+  icoltrans.png  ->  Icoltrans
+  high-lights.png  ->  High Lights S.A.
+  navitrans.png  ->  Navitrans
+  enertolima.png  ->  Enertolima
+  mazuren.png  ->  Mazurén Centro Comercial
+  clinica-occidente.png  ->  Clínica del Occidente
+  u-piloto.png  ->  Universidad Piloto de Colombia
+  servigenerales.png  ->  ServiGenerales S.A. E.S.P. (SG)
+  oncor-seguridad.png  ->  Oncor Seguridad
+  arrecife.png  ->  Arrecife
+  milenio-plaza.png  ->  Milenio Plaza
+  u-libre.png  ->  Universidad Libre
+  unicentro-occidente.png  ->  Centro Comercial Unicentro de Occidente
+  paseo-san-rafael.png  ->  Paseo San Rafael
+  u-cooperativa.png  ->  Universidad Cooperativa de Colombia
+  puerto-principe.png  ->  Puerto Príncipe
+  clinicas-jasban.png  ->  Clínicas Jasban
+  clinica-la-sabana.png  ->  Clínica La Sabana S.A.
+  aseo-capital.png  ->  Aseo Capital S.A.
+  laproff.png  ->  Laproff
+  makro.png  ->  Makro
+  ecolab.png  ->  Ecolab

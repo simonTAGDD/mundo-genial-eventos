@@ -1,0 +1,2 @@
+Foto opcional que sale bajo los datos de contacto en "Cotiza tu evento":
+  cotizar.jpg   (horizontal, 1600 px de ancho)

@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mundo Genial Eventos · 28 años en Bogotá y Colombia</title>
+<meta name="description" content="Somos una empresa dedicada a la prestación de servicios en recreación, logística y producción de eventos. Trabajamos en pro de la felicidad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --noche:#0F172A; --azul:#0F6CBD; --oro:#F59E0B; --oro-osc:#B45309;
+  --bg:#F7F8FA; --surface:#FFFFFF; --text:#0F172A; --muted:#475569;
+  --line:#DCE3EC; --band:#0F172A; --on-band:#F8FAFC; --tint:#EEF2F7;
+  --display:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --body:"Figtree","Segoe UI",Arial,sans-serif;
+  --r:18px; --nav-h:70px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#090D16; --surface:#131B2E; --text:#F1F5F9; --muted:#94A3B8;
+    --line:#25324B; --band:#060911; --on-band:#F8FAFC; --tint:#0F172A;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 12px)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.05rem/1.62 var(--body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(2.15rem,5.2vw,3.8rem);font-weight:800}
+h2{font-size:clamp(1.75rem,3.8vw,2.65rem);font-weight:800}
+h3{font-size:1.18rem;font-weight:800}
+p{margin:0}
+.wrap{width:min(1180px,100% - 2.4rem);margin-inline:auto}
+section{padding-block:clamp(3.2rem,6.5vw,5.2rem)}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px;border-radius:6px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.86rem 1.45rem;border-radius:999px;
+  font:600 .98rem var(--body);text-decoration:none;border:2px solid var(--oro);background:var(--oro);color:#0F172A;cursor:pointer;
+  transition:transform .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn.sm{padding:.52rem 1.05rem;font-size:.92rem}
+
+.nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:50;background:var(--band);color:var(--on-band);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:100%;gap:1rem}
+.brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;font:800 1.2rem var(--display)}
+.brand img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--oro)}
+.brand-mark{width:42px;height:42px;border-radius:50%;display:none;place-items:center;background:linear-gradient(135deg,var(--oro),#FDE68A);color:#0F172A;font-weight:800}
+.nav ul{display:flex;gap:1.2rem;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;opacity:.9;font-weight:500;font-size:.95rem}
+.menu-btn{display:none;background:transparent;color:inherit;border:1.5px solid rgba(255,255,255,.3);border-radius:10px;padding:.35rem .65rem;font-size:1.2rem;cursor:pointer}
+@media (max-width:980px){
+  .menu-btn{display:block;margin-left:auto}
+  .nav ul{display:none;position:absolute;top:var(--nav-h);left:0;right:0;flex-direction:column;background:var(--band);padding:1rem 1.4rem;border-bottom:1px solid rgba(255,255,255,.12)}
+  .nav ul.open{display:flex}
+}
+
+.hero{padding-top:calc(var(--nav-h) + 3.2rem);background:radial-gradient(circle at 85% 20%,rgba(15,108,189,.38),transparent 55%),var(--band);color:var(--on-band)}
+.hero .wrap{display:grid;grid-template-columns:1.18fr .82fr;gap:2.4rem;align-items:center}
+.pill{display:inline-block;padding:.35rem .85rem;border-radius:999px;background:rgba(245,158,11,.16);color:#FCD34D;border:1px solid rgba(245,158,11,.4);font-size:.88rem;font-weight:600;margin-bottom:1rem}
+.hero p.lead{color:#CBD5E1;max-width:40rem;margin-top:1.1rem;font-size:1.08rem}
+.actions{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:1.7rem}
+.hero-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:1.45rem}
+.hero-photo{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;margin-bottom:1rem;border:1px solid rgba(255,255,255,.15)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.85rem;margin-top:.85rem}
+.stats strong{display:block;font:800 1.5rem var(--display);color:var(--oro)}
+.stats span{font-size:.84rem;color:#CBD5E1}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+
+
+/* ===== Fondo dinámico (100% código, sin imágenes externas) ===== */
+.hero{position:relative;overflow:hidden;isolation:isolate;padding-bottom:clamp(5.5rem,10vw,8rem)}
+.hero .wrap{position:relative;z-index:2}
+.bg-dyn{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg-dyn canvas{position:absolute;inset:0;width:100%;height:100%}
+.bg-dyn .orb{position:absolute;border-radius:50%;filter:blur(80px);will-change:transform}
+.bg-dyn .o1{width:480px;height:480px;background:var(--azul);top:-160px;right:4%;opacity:.45;animation:orbA 22s ease-in-out infinite alternate}
+.bg-dyn .o2{width:380px;height:380px;background:var(--oro);bottom:-60px;left:-4%;opacity:.22;animation:orbB 26s ease-in-out infinite alternate}
+.bg-dyn .o3{width:300px;height:300px;background:#38BDF8;top:30%;left:46%;opacity:.16;animation:orbC 30s ease-in-out infinite alternate}
+.bg-dyn .grid-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 0,transparent 70%);mask-image:radial-gradient(ellipse at 70% 40%,#000 0,transparent 70%)}
+.bg-dyn::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,13,22,.62) 0%,rgba(9,13,22,.30) 50%,rgba(9,13,22,0) 100%)}
+@keyframes orbA{to{transform:translate3d(-110px,80px,0) scale(1.15)}}
+@keyframes orbB{to{transform:translate3d(130px,-70px,0) scale(1.2)}}
+@keyframes orbC{to{transform:translate3d(-80px,-60px,0) scale(.85)}}
+.hero-waves{position:absolute;left:0;right:0;bottom:-1px;height:clamp(56px,8vw,96px);z-index:1;pointer-events:none;overflow:hidden}
+.hero-waves svg{position:absolute;left:0;bottom:0;width:200%;height:100%;animation:waveMove 24s linear infinite}
+.hero-waves svg.w2{animation-duration:36s;animation-direction:reverse;opacity:.55}
+.hero-waves path{fill:var(--bg)}
+@keyframes waveMove{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.bg-dyn .orb,.hero-waves svg{animation:none}}
+
+/* Decoración suave en otras secciones */
+#quienes-somos{position:relative;isolation:isolate}
+#quienes-somos::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 100% 35%,rgba(245,158,11,.08),transparent 45%),radial-gradient(ellipse at 0% 100%,rgba(15,108,189,.10),transparent 45%)}
+.cases{background:radial-gradient(circle at 8% 0%,rgba(15,108,189,.13),transparent 42%),radial-gradient(circle at 96% 100%,rgba(245,158,11,.14),transparent 42%),var(--tint)}
+.quote{background:radial-gradient(circle at 95% 5%,rgba(15,108,189,.14),transparent 40%),radial-gradient(circle at 5% 100%,rgba(245,158,11,.14),transparent 42%),var(--tint)}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.4rem}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.6rem}
+.panel.highlight{border-top:4px solid var(--oro)}
+.panel p{color:var(--muted)}
+.tags-inline{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.tags-inline span{background:var(--tint);border:1px solid var(--line);padding:.35rem .75rem;border-radius:999px;font-size:.86rem;font-weight:600}
+@media (max-width:860px){.two-col{grid-template-columns:1fr}}
+
+.filters{display:flex;flex-wrap:wrap;gap:.55rem;margin:1.3rem 0 1.5rem}
+.chip{padding:.48rem .95rem;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-weight:600;font-size:.9rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--azul);color:#fff;border-color:var(--azul)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:1.2rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.card .pic{aspect-ratio:16/10;background:var(--tint);overflow:hidden}
+.card .pic img{width:100%;height:100%;object-fit:cover}
+.card .body{padding:1.25rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.card .tag{align-self:flex-start;font-size:.76rem;font-weight:700;color:var(--azul);background:var(--tint);padding:.2rem .65rem;border-radius:999px}
+.card p{color:var(--muted);font-size:.94rem;flex:1}
+.card-actions{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:.35rem;padding-top:.65rem;border-top:1px solid var(--line)}
+.link-btn{background:none;border:none;padding:0;color:var(--azul);font-weight:700;font-size:.9rem;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.card a{color:var(--oro-osc);font-weight:700;text-decoration:none;font-size:.92rem}
+@media (prefers-color-scheme:dark){.card a{color:#FBBF24}.link-btn{color:#38BDF8}}
+
+.prop-box{margin-top:2rem;background:var(--band);color:var(--on-band);border-radius:var(--r);padding:1.6rem}
+.prop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.8rem;margin-top:1rem}
+.prop-item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:.85rem 1rem;font-weight:600;font-size:.95rem}
+
+.cases{background:var(--tint)}
+.cases-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1.15rem;margin-top:1.4rem}
+.case-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.25rem;display:flex;flex-direction:column;gap:.55rem}
+.case-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.client-logo-slot{display:flex;align-items:center;gap:.6rem;min-height:38px}
+.client-logo-slot img{max-height:38px;max-width:150px;object-fit:contain}
+.client-name{font-family:var(--display);font-weight:800;font-size:1.08rem}
+.case-card ul{margin:.15rem 0 0;padding-left:1.1rem;color:var(--muted);font-size:.92rem;display:grid;gap:.24rem}
+
+.logos-box{margin-top:1.8rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.4rem}
+.logos-sub{color:var(--muted);font-size:.92rem;margin-top:.25rem}
+.logos-row-title{font-family:var(--display);font-size:1rem;font-weight:800;margin:1.2rem 0 .6rem;color:var(--azul)}
+@media (prefers-color-scheme:dark){.logos-row-title{color:#38BDF8}}
+.logo-wall{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;margin-top:1.2rem}
+.logo-tile{flex:0 1 190px;min-height:86px;padding:.8rem 1rem;display:flex;align-items:center;justify-content:center;text-align:center;background:#fff;color:#0F172A;border:1px solid var(--line);border-radius:14px;font-weight:700;font-size:.84rem;line-height:1.3;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.logo-tile:hover{transform:translateY(-3px);border-color:var(--oro);box-shadow:0 10px 24px rgba(15,23,42,.14)}
+.logo-tile span{display:none}
+.logo-tile img{max-height:46px;max-width:100%;object-fit:contain;filter:grayscale(1);opacity:.8;transition:filter .2s ease,opacity .2s ease}
+.logo-tile:hover img{filter:none;opacity:1}
+.logos-box h3{text-align:center;font-size:1.35rem}
+
+.gallery-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1rem;margin-top:1.3rem}
+.shot{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.shot img{width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--tint)}
+.shot figcaption{padding:.7rem .9rem;font-size:.88rem;font-weight:600;color:var(--muted)}
+
+.quote{background:var(--tint)}
+.quote .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:2.4rem;align-items:start}
+.quote form{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.6rem;display:grid;gap:1rem}
+label{display:grid;gap:.35rem;font-weight:600;font-size:.93rem}
+input,select,textarea{width:100%;padding:.75rem .9rem;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--text);font:400 .98rem var(--body)}
+@media (max-width:860px){.quote .wrap{grid-template-columns:1fr}}
+
+dialog{width:min(820px,100% - 2rem);border:1px solid var(--line);border-radius:var(--r);padding:0;background:var(--surface);color:var(--text);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(2,6,23,.72)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.2rem 1.4rem;background:var(--band);color:var(--on-band)}
+.modal-close{background:transparent;color:inherit;border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:.35rem .75rem;cursor:pointer;font-weight:700}
+.modal-body{padding:1.4rem;display:grid;gap:1rem}
+.modal-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.75rem}
+.modal-gallery img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;background:var(--tint)}
+.modal-includes{margin:0;padding-left:1.2rem;color:var(--muted);display:grid;gap:.35rem}
+
+footer{background:var(--band);color:var(--on-band);padding-block:3rem 2rem}
+footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:2rem}
+footer p,footer li,footer a{color:#CBD5E1;font-size:.95rem;text-decoration:none}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.legal{margin-top:2rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.14);font-size:.86rem;color:#94A3B8}
+@media (max-width:760px){footer .wrap{grid-template-columns:1fr}}
+
+/* ============ DISEÑO WOW ============ */
+:root{--ease:cubic-bezier(.2,.7,.2,1)}
+html.js .reveal{opacity:0;translate:0 30px;scale:.98;
+  transition:opacity .8s var(--ease) var(--d,0ms),translate .8s var(--ease) var(--d,0ms),scale .8s var(--ease) var(--d,0ms),transform .3s ease,box-shadow .3s ease,border-color .3s ease,background .3s ease}
+html.js .reveal.in{opacity:1;translate:0 0;scale:1}
+@media (prefers-reduced-motion:reduce){html.js .reveal{opacity:1;translate:none;scale:none;transition:none}}
+
+.progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:70;background:linear-gradient(90deg,var(--azul),#38BDF8,var(--oro));box-shadow:0 0 12px rgba(245,158,11,.7)}
+.nav{background:rgba(6,9,17,.72);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);transition:box-shadow .3s}
+.nav.scrolled{box-shadow:0 12px 30px -14px rgba(0,0,0,.7)}
+.nav ul a{position:relative;padding-block:.3rem;transition:color .2s,opacity .2s}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;border-radius:2px;background:var(--oro);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.nav ul a:hover::after,.nav ul a.active::after{transform:scaleX(1)}
+.nav ul a.active{opacity:1;color:#FCD34D}
+
+.btn{position:relative;overflow:hidden;transition:transform .2s,box-shadow .25s,background .2s}
+.btn:not(.ghost){background:linear-gradient(135deg,#FCD34D,#F59E0B 55%,#F97316);border-color:transparent;box-shadow:0 10px 26px -8px rgba(245,158,11,.65)}
+.btn:not(.ghost):hover{box-shadow:0 18px 36px -10px rgba(245,158,11,.85)}
+.btn::after{content:"";position:absolute;top:0;left:-120%;width:55%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .7s}
+.btn:hover::after{left:140%}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+
+.hero h1{font-size:clamp(2.4rem,5.8vw,4.3rem)}
+.grad{background:linear-gradient(100deg,#FDE68A,#F59E0B 38%,#38BDF8 75%,#FDE68A);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:-220% 0}}
+.pill{position:relative;padding-left:1.8rem}
+.pill::before{content:"";position:absolute;left:.75rem;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#FBBF24;animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(251,191,36,.7)}70%,100%{box-shadow:0 0 0 10px rgba(251,191,36,0)}}
+.hero-card{background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.04));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.22);box-shadow:0 34px 70px -24px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.22);transition:transform .25s ease-out}
+.stats strong{font-size:1.95rem;text-shadow:0 0 26px rgba(245,158,11,.5)}
+
+.ribbon-wrap{overflow:hidden;padding-block:1.7rem;margin-top:-1px;background:var(--bg)}
+.ribbon{transform:rotate(-1.3deg);margin-inline:-3%;background:linear-gradient(90deg,#F59E0B,#FCD34D 50%,#F59E0B);color:#0F172A;padding:.9rem 0;box-shadow:0 16px 34px -16px rgba(245,158,11,.7);overflow:hidden;white-space:nowrap}
+.ribbon-track{display:inline-flex;gap:1.6rem;align-items:center;padding-right:1.6rem;font:800 1.08rem var(--display);animation:marq 42s linear infinite}
+.ribbon-track i{font-style:normal;opacity:.5}
+.ribbon:hover .ribbon-track{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ribbon-track,.grad{animation:none}}
+
+main h2::after{content:"";display:block;width:76px;height:5px;border-radius:9px;margin-top:.8rem;background:linear-gradient(90deg,var(--oro),var(--azul))}
+.logos-box h3{font-size:1.5rem}
+
+.panel,.case-card,.prop-item{transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease,background .3s ease}
+.panel:hover,.case-card:hover{transform:translateY(-6px);box-shadow:0 24px 46px -20px rgba(15,108,189,.4);border-color:rgba(15,108,189,.45)}
+.panel.highlight{background:linear-gradient(160deg,rgba(245,158,11,.13),transparent 55%),var(--surface)}
+.spot{position:relative}
+.spot::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(245,158,11,.16),transparent 60%);opacity:0;transition:opacity .3s}
+.spot:hover::after{opacity:1}
+
+.chip{transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}
+.chip:hover{transform:translateY(-2px);border-color:var(--azul)}
+.chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--azul),#1D8FE8);box-shadow:0 10px 20px -10px rgba(15,108,189,.8)}
+
+.card{position:relative;transition:transform .35s var(--ease),box-shadow .35s ease,border-color .35s ease}
+.card:hover{transform:translateY(-9px);box-shadow:0 30px 56px -22px rgba(15,108,189,.5);border-color:rgba(245,158,11,.6)}
+.card .pic{position:relative}
+.card .pic img{transition:transform .9s var(--ease)}
+.card:hover .pic img{transform:scale(1.09)}
+.card .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(15,23,42,.5));pointer-events:none}
+.card .tag{background:linear-gradient(90deg,rgba(15,108,189,.16),rgba(245,158,11,.18))}
+.card h3{transition:color .25s}
+.card:hover h3{color:var(--azul)}
+.link-btn{transition:letter-spacing .2s}
+.link-btn:hover{letter-spacing:.01em}
+@media (prefers-color-scheme:dark){.card:hover h3{color:#38BDF8}.card .tag{color:#7DD3FC}}
+
+.prop-box{background:radial-gradient(circle at 92% 0%,rgba(15,108,189,.55),transparent 50%),radial-gradient(circle at 0% 100%,rgba(245,158,11,.28),transparent 46%),var(--band);border:1px solid rgba(255,255,255,.1)}
+.prop-item:hover{transform:translateY(-3px);background:rgba(245,158,11,.18);border-color:rgba(245,158,11,.55)}
+
+.case-card{overflow:hidden}
+.case-card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--azul),var(--oro))}
+.case-card ul li::marker{color:var(--oro)}
+.client-name{background:linear-gradient(90deg,var(--azul),#1D8FE8);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+@media (prefers-color-scheme:dark){.client-name{background:linear-gradient(90deg,#38BDF8,#FDE68A);-webkit-background-clip:text;background-clip:text}}
+.logos-box{background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(135deg,rgba(15,108,189,.5),rgba(245,158,11,.5)) border-box;border:1.5px solid transparent}
+
+/* Galería en mosaico */
+.gallery-wall{grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:1rem}
+.shot{position:relative;margin:0;border:0;border-radius:18px;overflow:hidden;isolation:isolate;background:linear-gradient(135deg,#0F172A,#0F6CBD 62%,#F59E0B)}
+.shot:nth-child(1){grid-column:span 2;grid-row:span 2}
+.shot:nth-child(6),.shot:nth-child(9),.shot:nth-child(10){grid-column:span 2}
+.shot img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;transition:transform 1s var(--ease)}
+.shot.has-img{cursor:zoom-in}
+.shot.has-img:hover img{transform:scale(1.1)}
+.shot figcaption{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:2.6rem 1.1rem 1rem;color:#fff;font:800 1.05rem var(--display);background:linear-gradient(0deg,rgba(6,9,17,.88),transparent)}
+@media (max-width:900px){.gallery-wall{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px}.shot:nth-child(6),.shot:nth-child(9){grid-column:span 1}.shot:nth-child(10){grid-column:span 2}}
+
+.quote .wrap>div:first-child{position:sticky;top:calc(var(--nav-h) + 24px)}
+@media (max-width:860px){.quote .wrap>div:first-child{position:static}}
+.quote form{background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(135deg,var(--azul),var(--oro)) border-box;border:2px solid transparent;box-shadow:0 34px 70px -34px rgba(15,108,189,.55)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 4px rgba(15,108,189,.2)}
+.quote-contacts{display:grid;gap:.6rem;margin-top:1.4rem}
+.quote-contacts a{display:flex;align-items:center;gap:.75rem;padding:.8rem 1rem;border-radius:14px;background:var(--surface);border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:.96rem;transition:transform .25s,border-color .25s,box-shadow .25s}
+.quote-contacts a span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,rgba(245,158,11,.25),rgba(15,108,189,.25))}
+.quote-contacts a:hover{transform:translateX(8px);border-color:var(--oro);box-shadow:0 12px 26px -14px rgba(245,158,11,.7)}
+.quote-visual{margin:1.4rem 0 0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 50px -26px rgba(15,23,42,.6)}
+.quote-visual img{width:100%;aspect-ratio:16/10;object-fit:cover}
+
+footer{position:relative;background:radial-gradient(circle at 88% 0%,rgba(15,108,189,.38),transparent 48%),radial-gradient(circle at 0% 100%,rgba(245,158,11,.14),transparent 45%),var(--band)}
+footer::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--azul),var(--oro),var(--azul))}
+footer h4{margin:0 0 .75rem;font:800 1.05rem var(--display);color:#FCD34D}
+footer a{transition:color .2s}
+footer a:hover{color:#fff}
+
+.fab{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:55;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:1.7rem;text-decoration:none;background:linear-gradient(135deg,#34D399,#25D366);box-shadow:0 14px 30px -8px rgba(37,211,102,.7);transition:transform .25s}
+.fab:hover{transform:scale(1.1) rotate(-8deg)}
+.fab::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:fabping 2.4s ease-out infinite}
+@keyframes fabping{to{transform:scale(1.75);opacity:0}}
+@media (prefers-reduced-motion:reduce){.fab::before{animation:none}}
+
+dialog[open]{animation:pop .4s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(26px) scale(.97)}}
+dialog::backdrop{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.modal-gallery:empty{display:none}
+.modal-gallery video{width:100%;aspect-ratio:16/10;object-fit:contain;background:#000;border-radius:12px;display:block}
+.modal-gallery{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.modal-gallery img{cursor:zoom-in;transition:transform .35s var(--ease),box-shadow .35s}
+.modal-gallery img:hover{transform:scale(1.03);box-shadow:0 18px 36px -16px rgba(0,0,0,.6)}
+.modal-head{background:linear-gradient(135deg,#0F172A,#10264a)}
+.modal-body{max-height:min(78vh,720px);overflow:auto}
+
+#lightbox{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;padding:0;border:0;background:rgba(2,6,23,.94);box-shadow:none;color:#fff}
+#lightbox[open]{display:grid;place-items:center}
+#lightbox img{max-width:min(94vw,1400px);max-height:88dvh;border-radius:14px;object-fit:contain;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+.lb-btn{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:50%;width:48px;height:48px;font-size:1.6rem;line-height:1;cursor:pointer;transition:background .2s}
+.lb-btn:hover{background:rgba(245,158,11,.6)}
+.lb-close{top:max(1rem,env(safe-area-inset-top));right:1rem;font-size:1.2rem}
+.lb-prev{left:1rem;top:50%;margin-top:-24px}
+.lb-next{right:1rem;top:50%;margin-top:-24px}
+#lightbox.single .lb-prev,#lightbox.single .lb-next{display:none}
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#inicio">
+      <img src="assets/logo/logo-mg.png" alt="Logo Mundo Genial Eventos" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <span class="brand-mark">MG</span>
+      <span>Mundo Genial</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">☰</button>
+    <ul id="menu">
+      <li><a href="#quienes-somos">Quiénes Somos</a></li>
+      <li><a href="#servicios">Catálogo</a></li>
+      <li><a href="#clientes">Clientes</a></li>
+      <li><a href="#galeria">Galería Visual</a></li>
+      <li><a href="#cotizar">Cotizar</a></li>
+    </ul>
+    <a class="btn sm" href="https://wa.me/573158959311?text=Hola%20Mundo%20Genial%20Eventos%2C%20quiero%20cotizar%20un%20evento" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="bg-dyn" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><div class="grid-lines"></div><canvas id="heroFx"></canvas></div>
+  <div class="hero-waves" aria-hidden="true"><svg class="w2" viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0 50 C180 10 360 90 540 50 C720 10 900 90 1080 50 C1260 10 1440 90 1620 50 C1800 10 1980 90 2160 50 C2340 10 2520 90 2700 50 L2880 100 L0 100Z"/></svg><svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0 70 C240 20 480 100 720 60 C960 20 1200 100 1440 60 C1680 20 1920 100 2160 60 C2400 20 2640 100 2880 70 L2880 100 L0 100Z"/></svg></div>
+  <div class="wrap">
+    <div>
+      <span class="pill">28 años en el mercado · Dpto: Bienestar, Recursos Humanos y Talento Humano</span>
+      <h1>Trabajamos en pro de la <span class="grad">felicidad.</span></h1>
+      <p class="lead">Somos una empresa dedicada a la prestación de servicios en recreación, logística y producción de eventos. Contamos con una trayectoria de 28 años en el mercado, siempre comprometidos a aportar excelencia y afectividad, dirigidos a: empresas privadas y publicas, centros comerciales, instituciones educativas, conjuntos residenciales y personas naturales, quienes avalan y certifican nuestra experiencia y calidad de servicio.</p>
+      <div class="actions">
+        <a class="btn" href="#cotizar">Cotizar mi evento</a>
+        <a class="btn ghost" href="#servicios">Entrar al catálogo</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <img class="hero-photo" src="assets/hero/hero.jpg" alt="Producción escénica y montaje de Mundo Genial Eventos" onerror="this.style.display='none'">
+      <h3>Trayectoria y alcance</h3>
+      <div class="stats">
+        <div><strong data-count="28">28</strong><span>Años de mercado</span></div>
+        <div><strong data-count="2800" data-sep=".">2.800</strong><span>Pax en un evento</span></div>
+        <div><strong data-count="100" data-suffix="%">100%</strong><span>Calidad y servicio</span></div>
+      </div>
+      <p style="margin-top:.95rem;font-size:.92rem;color:#E2E8F0">Haz clic en cualquier sección del catálogo para ver su galería y todo lo que ofrecemos.</p>
+    </div>
+  </div>
+</section>
+
+<div class="ribbon-wrap" aria-hidden="true"><div class="ribbon"><div class="ribbon-track"><span>Fiesta Fin de Año</span><i>✦</i><span>Producción</span><i>✦</i><span>Shows</span><i>✦</i><span>Día de la Familia</span><i>✦</i><span>Recreación Outdoor</span><i>✦</i><span>Parques Humano</span><i>✦</i><span>Atracciones Inflables y Mecánicas</span><i>✦</i><span>Caminatas y Senderismo</span><i>✦</i><span>Alimentación y Parrillada</span><i>✦</i><span>Experiencias Fotográficas</span><i>✦</i><span>Sitios</span><i>✦</i><span>Fiesta Fin de Año</span><i>✦</i><span>Producción</span><i>✦</i><span>Shows</span><i>✦</i><span>Día de la Familia</span><i>✦</i><span>Recreación Outdoor</span><i>✦</i><span>Parques Humano</span><i>✦</i><span>Atracciones Inflables y Mecánicas</span><i>✦</i><span>Caminatas y Senderismo</span><i>✦</i><span>Alimentación y Parrillada</span><i>✦</i><span>Experiencias Fotográficas</span><i>✦</i><span>Sitios</span><i>✦</i></div></div></div>
+
+<section id="quienes-somos">
+  <div class="wrap">
+    <h2>Quiénes somos y nuestra filosofía</h2>
+    <div class="two-col">
+      <article class="panel">
+        <h3>Quiénes somos</h3>
+        <p style="margin-top:.65rem">Somos una empresa dedicada a la prestación de servicios en recreación, logística y producción de eventos. Contamos con una trayectoria de 28 años en el mercado, siempre comprometidos a aportar excelencia y afectividad, dirigidos a: empresas privadas y publicas, centros comerciales, instituciones educativas, conjuntos residenciales y personas naturales, quienes avalan y certifican nuestra experiencia y calidad de servicio.</p>
+        <div class="tags-inline">
+          <span>Dpto: Bienestar</span><span>Recursos Humanos</span><span>Talento Humano</span><span>Ciudad: Bogotá</span>
+        </div>
+      </article>
+      <article class="panel highlight">
+        <h3>Trabajamos en pro de la felicidad</h3>
+        <p style="margin-top:.65rem">¡SI! Porque la felicidad es la mejor vía hacia la convivencia, felicidad que llega a todos los lugares en una labor conocedora, seria y experimentada, cualidades que ponemos a disposición de empresas como ustedes, interesadas en la recreación de su propio público. Déjenos ser parte de su selecto grupo de colaboradores para así poder brindar a su compañia grandes momentos recreativos llenos de satisfacción, bienestar y felicidad.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="servicios">
+  <div class="wrap">
+    <h2>Catálogo interactivo de servicios</h2>
+    <p style="color:var(--muted);margin-top:.5rem">Entra a cada sección (como <strong>Fiesta Fin de Año</strong>, <strong>Producción</strong>, <strong>Día de la Familia</strong> o <strong>Sitios</strong>) para ver su galería y lo que ofrecemos.</p>
+    <div class="filters" role="group" aria-label="Filtrar servicios">
+      <button class="chip" type="button" data-filter="todos" aria-pressed="true">Todos</button>
+      <button class="chip" type="button" data-filter="recreacion" aria-pressed="false">Recreación</button>
+      <button class="chip" type="button" data-filter="produccion" aria-pressed="false">Producción y Shows</button>
+      <button class="chip" type="button" data-filter="gastronomia" aria-pressed="false">Alimentación</button>
+      <button class="chip" type="button" data-filter="experiencias" aria-pressed="false">Experiencias y Sitios</button>
+    </div>
+
+    <div class="grid" id="servicesGrid">
+      <article class="card" data-cat="produccion" data-key="fin-anio">
+        <div class="pic"><img src="assets/fin-anio/fin-anio-1.jpg" alt="Fiesta Fin de Año" onerror="this.parentElement.style.display='none'"></div>
+        <div class="body">
+          <span class="tag">Producción y Shows</span>
+          <h3>Fiesta Fin de Año</h3>
+          <p>Transformamos su fiesta de fin de año en un evento inolvidable, con una combinación impactante de entretenimiento, sonido, luces y efectos especiales. Integramos todos los ritmos y géneros musicales para crear una experiencia única.</p>
+          <div class="card-actions">
+            <button class="link-btn" type="button" data-open="fin-anio">Ver galería y detalle</button>
+            <a href="#cotizar" data-service="Fiesta Fin de Año">Cotizar →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="produccion" data-key="produccion">
+        <div class="pic"><img src="assets/produccion/produccion-1.jpg" alt="Producción" onerror="this.parentElement.style.display='none'"></div>
+        <div class="body">
+          <span class="tag">Producción y Shows</span>
+          <h3>Producción</h3>
+          <p>Ofrecemos una producción integral con amplia variedad de espacios, carpas, mobiliario, decoración, tarimas y pasarelas, alineados estratégicamente con sonido e iluminación profesional. Desarrollamos montajes con altos estándares de calidad, incorporando tecnología y efectos especiales que potencian cada experiencia.</p>
+          <div class="card-actions">
+            <button class="link-btn" type="button" data-open="produccion">Ver galería y detalle</button>
+            <a href="#cotizar" data-service="Producción">Cotizar →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="produccion" data-key="shows">
+        <div class="pic"><img src="assets/shows/shows-1.jpg" alt="Shows" onerror="this.parentElement.style.display='none'"></div>
+        <div class="body">
+          <span class="tag">Producción y Shows</span>
+          <h3>Shows</h3>
+          <p>Montaje de iluminación y sonido profesional ofreciendo garantía de un espectáculo de alto nivel para empresas, agrupaciones, comparsas y celebraciones.</p>
+          <div class="card-actions">
+            <button class="link-btn" type="button" data-open="shows">Ver galería y detalle</button>
+            <a href="#cotizar" data-service="Shows">Cotizar →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="recreacion" data-key="familia">
+        <div class="pic"><img src="assets/familia/familia-1.jpg" alt="Día de la Familia" onerror="this.parentElement.style.display='none'"></div>
+        <div class="body">
+          <span class="tag">Recreación</span>
+          <h3>Día de la Familia</h3>
+          <p>Un espacio cuidadosamente diseñado para promover la unión y la integración familiar. A través de diversas actividades recreativas, tanto grandes como pequeños podrán participar en equipo, compartiendo experiencias y fortaleciendo la colaboración entre todos.</p>
+          <div class="card-actions">
+            <button class="link-btn" type="button" data-open="familia">Ver galería y detalle</button>
+            <a href="#cotizar" data-service="Día de la Familia">Cotizar →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="recreacion" data-key="outdoor">
+        <div class="pic"><img src="assets/outdoor/outdoor-1.jpg" alt="Recreación Outdoor" onerror="this.parentElement.style.display='none'"></div>
+        <div class="body">
+          <span class="tag">Recreación</span>
+          <h3>Recreación Outdoor</h3>
+          <p>El outdoortraning potencia la capacidad que tienen las personas para trabajar en equipo, aprender y observar por medio de experiencias 100% vivenciales, teniendo como objetivo primordial: promover y mejorar la toma de decisiones, el liderazgo y la comunicación, lo anterior por medio de actividades recreativas creativas.</p>
+          <div class="card-actions">
+            <button class="link-btn" type="button" data-open="outdoor">Ver galería y detalle</button>
+            <a href="#cotizar" data-service="Recreación Outdoor">Cotizar →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="recreacion" data-key="parques">
+        <div class="pic"><img src="assets/parques/parques-1.jpg" alt="Parques Humano" onerror="this.parentElement.style.display='none'"></div>
+        <div class="body">
+          <span class="tag">Recreación</span>
+          <h3>Parques Humano</h3>
+          <p>Excelente alternativa recreativa que tiene la posibilidad de integrar en un solo juego: actividades musicales, recreativas, de feria, match y deportivas, en donde la estrategia y el juego en equipo serán las condiciones básicas para lograr el objetivo final.</p>
+          <div class="card-actions">
+            <button class="link-btn" type="button" data-open="parques">Ver galería y detalle</button>
+            <a href="#cotizar" data-service="Parques Humano">Cotizar →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="recreacion" data-key="inflables">
+        <div class="pic"><img src="assets/inflables/inflables-1.jpg" alt="Atracciones Inflables y Mecánicas" onerror="this.parentElement.style.display='none'"></div>
+        <div class="body">
+          <span class="tag">Recreación</span>
+          <h3>Atracciones Inflables y Mecánicas</h3>
+          <p>Contamos con una gran variedad de inflables para adultos y niños, cada uno con una actividad recreativa diferente, que aporta un plus a tu evento, ofreciendo diversión, dinamismo y momentos llenos de energía para todos los participantes.</p>
+          <div class="card-actions">
+            <button class="link-btn" type="button" data-open="inflables">Ver galería y detalle</button>
+            <a href="#cotizar" data-service="Atracciones Inflables y Mecánicas">Cotizar →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="recreacion" data-key="caminatas">
+        <div class="pic"><img src="assets/caminatas/caminatas-1.jpg" alt="Caminatas y Senderismo" onerror="this.parentElement.style.display='none'"></div>
+        <div class="body">
+          <span class="tag">Recreación</span>
+          <h3>Caminatas y Senderismo</h3>
+          <p>Espectacular alternativa para que los participantes disfruten de la naturaleza, respiren aire fresco y se desconecten del entorno laboral, diseñamos recorridos en espacios al aire libre que fomentan bienestar físico y mental, fortalecen la integración del grupo y ofrecen momentos de relajación y desconexión.</p>
+          <div class="card-actions">
+            <button class="link-btn" type="button" data-open="caminatas">Ver galería y detalle</button>
+            <a href="#cotizar" data-service="Caminatas y Senderismo">Cotizar →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="gastronomia" data-key="alimentacion">
+        <div class="pic"><img src="assets/parrillada/parrillada-1.jpg" alt="Alimentación" onerror="this.parentElement.style.display='none'"></div>
+        <div class="body">
+          <span class="tag">Alimentación</span>
+          <h3>Alimentación y Parrillada</h3>
+          <p>Servicio de catering especializado en asados, parrilladas y buffet, ideal para eventos corporativos y celebraciones. Contamos con personal altamente capacitado y comprometido con brindar una excelente atención.</p>
+          <div class="card-actions">
+            <button class="link-btn" type="button" data-open="alimentacion">Ver galería y detalle</button>
+            <a href="#cotizar" data-service="Alimentación y Parrillada">Cotizar →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="experiencias" data-key="fotos">
+        <div class="pic"><img src="assets/fotos/fotos-1.jpg" alt="Experiencias Fotográficas" onerror="this.parentElement.style.display='none'"></div>
+        <div class="body">
+          <span class="tag">Experiencias y Sitios</span>
+          <h3>Experiencias Fotográficas</h3>
+          <p>Marcos personalizados, cabinas y activaciones visuales para eventos corporativos (logos en catálogo: Kelab Analítica, Unidossis, Meditrack, Abamia Labs y ProColombia).</p>
+          <div class="card-actions">
+            <button class="link-btn" type="button" data-open="fotos">Ver galería y detalle</button>
+            <a href="#cotizar" data-service="Experiencias Fotográficas">Cotizar →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="experiencias" data-key="sitios">
+        <div class="pic"><img src="assets/sitios/sitios-1.jpg" alt="Sitios" onerror="this.parentElement.style.display='none'"></div>
+        <div class="body">
+          <span class="tag">Experiencias y Sitios</span>
+          <h3>Sitios</h3>
+          <p>Locaciones campestres, carpas y montajes de mesas para eventos corporativos, cenas y encuentros sociales.</p>
+          <div class="card-actions">
+            <button class="link-btn" type="button" data-open="sitios">Ver galería y detalle</button>
+            <a href="#cotizar" data-service="Sitios">Cotizar →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="prop-box">
+      <h3>Propuestas recreativas</h3>
+      <div class="prop-grid">
+        <div class="prop-item">✓ Match familiar</div>
+        <div class="prop-item">✓ Feria de Pueblo</div>
+        <div class="prop-item">✓ Bingo</div>
+        <div class="prop-item">✓ Parque Humano</div>
+        <div class="prop-item">✓ Feria de Talentos</div>
+        <div class="prop-item">✓ Recreación Outdoor</div>
+        <div class="prop-item">✓ Robotina</div>
+        <div class="prop-item">✓ Karaoke</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cases" id="clientes">
+  <div class="wrap">
+    <h2>Algunos de nuestros clientes y experiencia</h2>
+
+    <div class="cases-grid">
+      <article class="case-card">
+        <div class="client-logo-slot">
+          <img src="assets/logos-clientes/super-ricas.png" alt="Super Ricas" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
+          <span class="client-name">Super Ricas</span>
+        </div>
+        <ul>
+          <li>Almuerzo Fin De Año 2024 (500 Personas)</li>
+          <li>Fiesta Fin De Año 2023 (950 Personas)</li>
+        </ul>
+      </article>
+
+      <article class="case-card">
+        <div class="client-logo-slot">
+          <img src="assets/logos-clientes/nexa-bpo.png" alt="NEXA BPO (Para Universal Group)" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
+          <span class="client-name">NEXA BPO (Para Universal Group)</span>
+        </div>
+        <ul>
+          <li>Fiesta Fin De Año, Nexa Fest 2025 (2.800 Personas)</li>
+        </ul>
+      </article>
+
+      <article class="case-card">
+        <div class="client-logo-slot">
+          <img src="assets/logos-clientes/farmalogica.png" alt="Farmalógica" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
+          <span class="client-name">Farmalógica</span>
+        </div>
+        <ul>
+          <li>Fiesta Fin De Año 2025 (450 Personas)</li>
+        </ul>
+      </article>
+
+      <article class="case-card">
+        <div class="client-logo-slot">
+          <img src="assets/logos-clientes/sanmartin.png" alt="Sanmartín Fundación Universitaria" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
+          <span class="client-name">Sanmartín Fundación Universitaria</span>
+        </div>
+        <ul>
+          <li>Fiesta Fin De Año 2025 (480 Personas)</li>
+          <li>Fiesta Fin De Año 2024 (450 Personas)</li>
+        </ul>
+      </article>
+
+      <article class="case-card">
+        <div class="client-logo-slot">
+          <img src="assets/logos-clientes/empacor.png" alt="Empacor S.A. Empaques Corrugados" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
+          <span class="client-name">Empacor S.A. Empaques Corrugados</span>
+        </div>
+        <ul>
+          <li>Aniversario 25 años (450 Personas)</li>
+          <li>Bingo Virtual A Nivel Nacional 2024-2023-2022 (600 Personas)</li>
+          <li>Halloween 2025-2024-2023 (250 Personas)</li>
+          <li>Caminata Ecologica 2025-2024-2023-2022</li>
+        </ul>
+      </article>
+
+      <article class="case-card">
+        <div class="client-logo-slot">
+          <img src="assets/logos-clientes/unicolmayor.png" alt="Universidad Colegio Mayor de Cundinamarca" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
+          <span class="client-name">Universidad Colegio Mayor de Cundinamarca</span>
+        </div>
+        <ul>
+          <li>Integración 2025-2024 (300 Personas)</li>
+        </ul>
+      </article>
+
+      <article class="case-card">
+        <div class="client-logo-slot">
+          <img src="assets/logos-clientes/procolombia.png" alt="ProColombia" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
+          <span class="client-name">ProColombia</span>
+        </div>
+        <ul>
+          <li>Cena Fin de Año 2025 (400 Personas)</li>
+          <li>Día de la Familia 2024-2023 (650 Personas)</li>
+          <li>Bingo Virtual A Nivel Nacional 2024-2033</li>
+          <li>Celebracion Hallowen 2025-2024-2023</li>
+          <li>Amor y Amistad 2025-2024-2023</li>
+        </ul>
+      </article>
+
+      <article class="case-card">
+        <div class="client-logo-slot">
+          <img src="assets/logos-clientes/pepsico.png" alt="Pepsico (Para Universal Group)" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
+          <span class="client-name">Pepsico (Para Universal Group)</span>
+        </div>
+        <ul>
+          <li>Fiesta Fin De Año 2025 (1.800 Personas)</li>
+        </ul>
+      </article>
+
+      <article class="case-card">
+        <div class="client-logo-slot">
+          <img src="assets/logos-clientes/unidossis.png" alt="Unidossis" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
+          <span class="client-name">Unidossis</span>
+        </div>
+        <ul>
+          <li>Fiesta Fin De Año 2025 (300 Personas)</li>
+        </ul>
+      </article>
+
+      <article class="case-card">
+        <div class="client-logo-slot">
+          <img src="assets/logos-clientes/grupo-recordar.png" alt="Recordar (Grupo Recordar)" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
+          <span class="client-name">Recordar (Grupo Recordar)</span>
+        </div>
+        <ul>
+          <li>Fiesta Fin De Año 2023 Bogotá (900 Pax) y Tunja (80 Pax)</li>
+          <li>Día De La Familia 2022 (Tunja)</li>
+          <li>Día De La Familia 2021-2019-2018 (1200 Pax)</li>
+          <li>Día Del Niño 2024-2023-2022-2019 (500 Pax)</li>
+        </ul>
+      </article>
+
+      <article class="case-card">
+        <div class="client-logo-slot">
+          <img src="assets/logos-clientes/fepco.png" alt="FEPCO" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
+          <span class="client-name">FEPCO</span>
+        </div>
+        <ul>
+          <li>Día De La Familia 2023-2022-2019 Bogotá (950 Personas)</li>
+          <li>Día De La Familia 2023 Cartagena (450 Personas)</li>
+        </ul>
+      </article>
+
+      <article class="case-card">
+        <div class="client-logo-slot">
+          <img src="assets/logos-clientes/boccherini.png" alt="Boccherini" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
+          <span class="client-name">Boccherini</span>
+        </div>
+        <ul>
+          <li>Cena Fin De Año 2023 (450 Personas)</li>
+          <li>Stand Up Comedy 2023 (450 Personas)</li>
+          <li>Fiesta Fin De Año 2022 (450 Personas)</li>
+        </ul>
+      </article>
+
+      <article class="case-card">
+        <div class="client-logo-slot">
+          <img src="assets/logos-clientes/brinks.png" alt="Brinks" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
+          <span class="client-name">Brinks</span>
+        </div>
+        <ul>
+          <li>Fiesta Fin De Año 2025 (500 Personas)</li>
+        </ul>
+      </article>
+
+      <article class="case-card">
+        <div class="client-logo-slot">
+          <img src="assets/logos-clientes/harinera-del-valle.png" alt="Harinera del Valle (hv)" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
+          <span class="client-name">Harinera del Valle (hv)</span>
+        </div>
+        <ul>
+          <li>Fiesta Fin De Año 2025 (300 Personas)</li>
+          <li>Integraciones Lúdicas 2025-2024 (150 Personas)</li>
+        </ul>
+      </article>
+
+      <article class="case-card">
+        <div class="client-logo-slot">
+          <img src="assets/logos-clientes/usb.png" alt="Universidad de San Buenaventura" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
+          <span class="client-name">Universidad de San Buenaventura</span>
+        </div>
+        <ul>
+          <li>Almuerzo Fin de Año 2025</li>
+          <li>Fiesta De Fin De Año 2023-2022 (450 Personas)</li>
+          <li>Fiesta De San Pacho 2024-2023-2022 (900 Personas)</li>
+        </ul>
+      </article>
+
+      <article class="case-card">
+        <div class="client-logo-slot">
+          <img src="assets/logos-clientes/minenergia.png" alt="Ministerio de Minas y Energía" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
+          <span class="client-name">Ministerio de Minas y Energía</span>
+        </div>
+        <ul>
+          <li>Legados DH 2025, Actividad Recreativa Outdoor (180 Personas)</li>
+        </ul>
+      </article>
+
+      <article class="case-card">
+        <div class="client-logo-slot">
+          <img src="assets/logos-clientes/coexco.png" alt="Coexco" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
+          <span class="client-name">Coexco</span>
+        </div>
+        <ul>
+          <li>Día de la Familia 2025 (400 Personas)</li>
+        </ul>
+      </article>
+
+      <article class="case-card">
+        <div class="client-logo-slot">
+          <img src="assets/logos-clientes/concrelab.png" alt="Concrelab" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
+          <span class="client-name">Concrelab</span>
+        </div>
+        <ul>
+          <li>Fiesta Fin De Año 2025 (250 Personas)</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Otros clientes (si existe el archivo en assets/logos-clientes/ se muestra el logo; si no, el nombre) -->
+    <div class="logos-box">
+      <h3>Otros clientes</h3>
+      <div class="logo-wall">
+        <div class="logo-tile"><img src="assets/logos-clientes/kelab-analitica.png" alt="Kelab Analítica" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span>Kelab Analítica</span></div>
+        <div class="logo-tile"><img src="assets/logos-clientes/unidossis.png" alt="Unidossis" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span>Unidossis</span></div>
+        <div class="logo-tile"><img src="assets/logos-clientes/meditrack.png" alt="Meditrack (Calibraciones &amp; Calificaciones)" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span>Meditrack (Calibraciones &amp; Calificaciones)</span></div>
+        <div class="logo-tile"><img src="assets/logos-clientes/abamia-labs.png" alt="Abamia Labs" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span>Abamia Labs</span></div>
+        <div class="logo-tile"><img src="assets/logos-clientes/procolombia.png" alt="ProColombia" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span>ProColombia</span></div>
+        <div class="logo-tile"><img src="assets/logos-clientes/grupo-atlas.png" alt="Grupo Atlas" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span>Grupo Atlas (De Seguridad Integral)</span></div>
+        <div class="logo-tile"><img src="assets/logos-clientes/bimbo-panettiere.png" alt="Bimbo Panettiere" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span>Bimbo Panettiere</span></div>
+        <div class="logo-tile"><img src="assets/logos-clientes/artecma.png" alt="Artecma" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span>Artecma (Diseños en madera)</span></div>
+        <div class="logo-tile"><img src="assets/logos-clientes/alfasafe.png" alt="AlfaSafe" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span>AlfaSafe</span></div>
+        <div class="logo-tile"><img src="assets/logos-clientes/icoltrans.png" alt="Icoltrans" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span>Icoltrans</span></div>
+        <div class="logo-tile"><img src="assets/logos-clientes/high-lights.png" alt="High Lights S.A." onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span>High Lights S.A.</span></div>
+        <div class="logo-tile"><img src="assets/logos-clientes/navitrans.png" alt="Navitrans" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span>Navitrans</span></div>
+        <div class="logo-tile"><img src="assets/logos-clientes/enertolima.png" alt="Enertolima" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span>Enertolima</span></div>
+        <div class="logo-tile"><img src="assets/logos-clientes/mazuren.png" alt="Mazurén Centro Comercial" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span>Mazurén Centro Comercial</span></div>
+        <div class="logo-tile"><img src="assets/logos-clientes/clinica-occidente.png" alt="Clínica del Occidente" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span>Clínica del Occidente</span></div>
+        <div class="logo-tile"><img src="assets/logos-clientes/u-piloto.png" alt="Universidad Piloto de Colombia" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span>Universidad Piloto de Colombia</span></div>
+        <div class="logo-tile"><img src="assets/logos-clientes/servigenerales.png" alt="ServiGenerales S.A. E.S.P. (SG)" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span>ServiGenerales S.A. E.S.P. (SG)</span></div>
+        <div class="logo-tile"><img src="assets/logos-clientes/oncor-seguridad.png" alt="Oncor Seguridad" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span>Oncor Seguridad</span></div>
+        <div class="logo-tile"><img src="assets/logos-clientes/arrecife.png" alt="Arrecife" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span>Arrecife</span></div>
+        <div class="logo-tile"><img src="assets/logos-clientes/milenio-plaza.png" alt="Milenio Plaza" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span>Milenio Plaza</span></div>
+        <div class="logo-tile"><img src="assets/logos-clientes/u-libre.png" alt="Universidad Libre" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span>Universidad Libre</span></div>
+        <div class="logo-tile"><img src="assets/logos-clientes/unicentro-occidente.png" alt="Centro Comercial Unicentro de Occidente" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span>Centro Comercial Unicentro de Occidente</span></div>
+        <div class="logo-tile"><img src="assets/logos-clientes/paseo-san-rafael.png" alt="Paseo San Rafael" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span>Paseo San Rafael</span></div>
+        <div class="logo-tile"><img src="assets/logos-clientes/u-cooperativa.png" alt="Universidad Cooperativa de Colombia" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span>Universidad Cooperativa de Colombia</span></div>
+        <div class="logo-tile"><img src="assets/logos-clientes/puerto-principe.png" alt="Puerto Príncipe" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span>Puerto Príncipe</span></div>
+        <div class="logo-tile"><img src="assets/logos-clientes/clinicas-jasban.png" alt="Clínicas Jasban" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span>Clínicas Jasban</span></div>
+        <div class="logo-tile"><img src="assets/logos-clientes/clinica-la-sabana.png" alt="Clínica La Sabana S.A." onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span>Clínica La Sabana S.A.</span></div>
+        <div class="logo-tile"><img src="assets/logos-clientes/aseo-capital.png" alt="Aseo Capital S.A." onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span>Aseo Capital S.A.</span></div>
+        <div class="logo-tile"><img src="assets/logos-clientes/laproff.png" alt="Laproff" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span>Laproff</span></div>
+        <div class="logo-tile"><img src="assets/logos-clientes/makro.png" alt="Makro" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span>Makro</span></div>
+        <div class="logo-tile"><img src="assets/logos-clientes/ecolab.png" alt="Ecolab" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span>Ecolab</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="galeria" style="padding-top:clamp(1.5rem,3vw,2.5rem)">
+  <div class="wrap">
+    <div class="gallery-wall" role="list" aria-label="Galería visual del catálogo">
+      <figure class="shot"><img src="assets/familia/familia-1.jpg" alt="Día de la Familia" onerror="this.style.display='none'"><figcaption>Día de la Familia</figcaption></figure>
+      <figure class="shot"><img src="assets/outdoor/outdoor-1.jpg" alt="Recreación Outdoor" onerror="this.style.display='none'"><figcaption>Recreación Outdoor</figcaption></figure>
+      <figure class="shot"><img src="assets/inflables/inflables-1.jpg" alt="Atracciones Inflables y Mecánicas" onerror="this.style.display='none'"><figcaption>Atracciones Inflables y Mecánicas</figcaption></figure>
+      <figure class="shot"><img src="assets/parrillada/parrillada-1.jpg" alt="Parrillada" onerror="this.style.display='none'"><figcaption>Parrillada</figcaption></figure>
+      <figure class="shot"><img src="assets/shows/shows-1.jpg" alt="Shows" onerror="this.style.display='none'"><figcaption>Shows</figcaption></figure>
+      <figure class="shot"><img src="assets/fotos/fotos-1.jpg" alt="Experiencias Fotográficas" onerror="this.style.display='none'"><figcaption>Experiencias Fotográficas</figcaption></figure>
+      <figure class="shot"><img src="assets/parques/parques-1.jpg" alt="Parques Humano" onerror="this.style.display='none'"><figcaption>Parques Humano</figcaption></figure>
+      <figure class="shot"><img src="assets/fin-anio/fin-anio-1.jpg" alt="Fiesta Fin de Año" onerror="this.style.display='none'"><figcaption>Fiesta Fin de Año</figcaption></figure>
+      <figure class="shot"><img src="assets/produccion/produccion-1.jpg" alt="Producción" onerror="this.style.display='none'"><figcaption>Producción</figcaption></figure>
+      <figure class="shot"><img src="assets/sitios/sitios-1.jpg" alt="Sitios" onerror="this.style.display='none'"><figcaption>Sitios</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="quote" id="cotizar">
+  <div class="wrap">
+    <div>
+      <h2>Cotiza tu evento</h2>
+      <p style="color:var(--muted);margin-top:.6rem">Envía los detalles por WhatsApp directamente al equipo comercial de Mundo Genial Eventos.</p>
+      <div class="quote-contacts">
+        <a href="https://wa.me/573158959311" target="_blank" rel="noopener"><span>💬</span>WhatsApp · 315 895 9311</a>
+        <a href="tel:+576014555876"><span>📞</span>Fijo Bogotá · (601) 455 58 76</a>
+        <a href="mailto:ventasmundogenial@gmail.com"><span>✉️</span>ventasmundogenial@gmail.com</a>
+      </div>
+      <figure class="quote-visual"><img src="assets/cotizar/cotizar.jpg" alt="Montaje de un evento de Mundo Genial Eventos" onerror="this.parentElement.style.display='none'"></figure>
+    </div>
+    <form id="quoteForm">
+      <label>Empresa o contacto<input type="text" id="qNombre" required placeholder="Ej: Talento Humano - Bogotá"></label>
+      <label>Servicio principal
+        <select id="qServicio">
+          <option>Fiesta Fin de Año</option>
+          <option>Producción</option>
+          <option>Shows</option>
+          <option>Día de la Familia</option>
+          <option>Recreación Outdoor</option>
+          <option>Parques Humano</option>
+          <option>Atracciones Inflables y Mecánicas</option>
+          <option>Caminatas y Senderismo</option>
+          <option>Alimentación y Parrillada</option>
+          <option>Experiencias Fotográficas</option>
+          <option>Sitios</option>
+        </select>
+      </label>
+      <label>Número aproximado de personas<input type="number" id="qPax" min="20" step="10" placeholder="Ej: 450"></label>
+      <label>Fecha, ciudad y requerimientos<textarea id="qNotas" placeholder="Bogotá / nacional, formato presencial o virtual, sonido, tarima, catering..."></textarea></label>
+      <button class="btn" type="submit">Enviar cotización por WhatsApp</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<dialog id="serviceModal" aria-labelledby="modalTitle">
+  <div class="modal-head">
+    <h3 id="modalTitle">Detalle del servicio</h3>
+    <button class="modal-close" id="closeModal" type="button">Cerrar ✕</button>
+  </div>
+  <div class="modal-body">
+    <p id="modalDesc" style="color:var(--muted)"></p>
+    <div class="modal-gallery" id="modalGallery"></div>
+    <ul class="modal-includes" id="modalIncludes"></ul>
+    <div style="display:flex;justify-content:flex-end;gap:.75rem;flex-wrap:wrap">
+      <a class="btn" id="modalQuoteBtn" href="#cotizar">Cotizar este servicio</a>
+    </div>
+  </div>
+</dialog>
+
+<footer id="contacto">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#inicio">
+        <img src="assets/logo/logo-mg.png" alt="Logo Mundo Genial Eventos" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+        <span class="brand-mark">MG</span>
+        <span>Mundo Genial Eventos</span>
+      </a>
+      <p style="margin-top:.7rem;max-width:26rem">Trabajamos en pro de la felicidad. Somos una empresa dedicada a la prestación de servicios en recreación, logística y producción de eventos.</p>
+    </div>
+    <div><h4>Canales directos</h4><ul>
+      <li><a href="https://wa.me/573158959311" target="_blank" rel="noopener">WhatsApp: 315 895 9311</a></li>
+      <li><a href="https://wa.me/573174989816" target="_blank" rel="noopener">Celular: 317 498 9816</a></li>
+      <li>Fijo Bogotá: (601) 455 58 76</li>
+    </ul></div>
+    <div><h4>Correos y redes</h4><ul>
+      <li>ventasmundogenial@gmail.com</li>
+      <li>mercadeoeventosmg@gmail.com</li>
+      <li>Instagram: @mundogenialeventos</li>
+    </ul></div>
+  </div>
+  <div class="wrap legal">© 2026 Mundo Genial Eventos · 28 años de trayectoria en Bogotá, Colombia.</div>
+</footer>
+
+<dialog id="lightbox" aria-label="Visor de imágenes">
+  <button class="lb-btn lb-close" type="button" aria-label="Cerrar">✕</button>
+  <button class="lb-btn lb-prev" type="button" aria-label="Anterior">‹</button>
+  <img alt="">
+  <button class="lb-btn lb-next" type="button" aria-label="Siguiente">›</button>
+</dialog>
+
+<a class="fab" href="https://wa.me/573158959311?text=Hola%20Mundo%20Genial%20Eventos%2C%20quiero%20cotizar%20un%20evento" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">💬</a>
+
+<script>
+(function(){
+
+  /* Fondo animado del hero: cintas de luz + partículas/confeti con los colores de la marca */
+  (function(){
+    var cv=document.getElementById('heroFx'); if(!cv) return;
+    var ctx=cv.getContext('2d'), hero=cv.closest('.hero');
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var W=0,H=0,DPR=1,t=0,run=true,raf=0;
+    var COLORS=['245,158,11','56,189,248','15,108,189','253,230,138','255,255,255'];
+    var parts=[];
+    function rnd(a,b){return a+Math.random()*(b-a);}
+    function size(){
+      DPR=Math.min(window.devicePixelRatio||1,2);
+      W=hero.clientWidth; H=hero.clientHeight;
+      cv.width=W*DPR; cv.height=H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0);
+      var n=Math.round(Math.min(90,Math.max(36,W/16)));
+      parts=[];
+      for(var i=0;i<n;i++){
+        parts.push({x:rnd(0,W),y:rnd(0,H),r:rnd(1,3.4),v:rnd(.12,.5),dx:rnd(-.15,.15),
+          c:COLORS[(Math.random()*COLORS.length)|0],ph:rnd(0,6.28),confetti:Math.random()<.28,rot:rnd(0,6.28),vr:rnd(-.02,.02)});
+      }
+    }
+    var ribbons=[
+      {c:'56,189,248',a:.65,w:2.6,amp:.11,f:1.3,sp:.00045,y:.62,ph:0},
+      {c:'245,158,11',a:.62,w:3,amp:.09,f:1.7,sp:.00035,y:.70,ph:2},
+      {c:'15,108,189',a:.85,w:4.2,amp:.13,f:1.0,sp:.00055,y:.55,ph:4},
+      {c:'253,230,138',a:.45,w:1.8,amp:.08,f:2.2,sp:.00060,y:.76,ph:1}
+    ];
+    function frame(ts){
+      t=ts||0;
+      ctx.clearRect(0,0,W,H);
+      ctx.globalCompositeOperation='lighter';
+      ribbons.forEach(function(r){
+        ctx.beginPath();
+        for(var x=0;x<=W;x+=8){
+          var k=x/W;
+          var y=H*r.y+Math.sin(k*Math.PI*2*r.f+t*r.sp*6+r.ph)*H*r.amp*(.55+.45*Math.sin(k*3+r.ph))
+                -k*H*.18;
+          x?ctx.lineTo(x,y):ctx.moveTo(x,y);
+        }
+        var g=ctx.createLinearGradient(0,0,W,0);
+        g.addColorStop(0,'rgba('+r.c+',0)');g.addColorStop(.35,'rgba('+r.c+','+r.a+')');
+        g.addColorStop(.75,'rgba('+r.c+','+r.a+')');g.addColorStop(1,'rgba('+r.c+',0)');
+        ctx.strokeStyle=g;ctx.lineWidth=r.w;ctx.shadowColor='rgba('+r.c+',.9)';ctx.shadowBlur=26;ctx.stroke();
+      });
+      ctx.shadowBlur=0;
+      parts.forEach(function(p){
+        var a=.25+.55*(.5+.5*Math.sin(t*.0017+p.ph));
+        if(!reduce){p.y-=p.v;p.x+=p.dx+Math.sin(t*.0004+p.ph)*.12;p.rot+=p.vr;
+          if(p.y<-10){p.y=H+10;p.x=rnd(0,W);} if(p.x<-10)p.x=W+10; if(p.x>W+10)p.x=-10;}
+        ctx.fillStyle='rgba('+p.c+','+a+')';
+        if(p.confetti){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillRect(-p.r*1.6,-p.r*.6,p.r*3.2,p.r*1.2);ctx.restore();}
+        else{ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fill();}
+      });
+      ctx.globalCompositeOperation='source-over';
+      if(run&&!reduce) raf=requestAnimationFrame(frame);
+    }
+    size(); frame(1500);
+    var rt; window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){size();if(reduce)frame(1500);},150);});
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){
+        var vis=es[0].isIntersecting;
+        if(vis&&!run){run=true;if(!reduce)raf=requestAnimationFrame(frame);} else if(!vis){run=false;cancelAnimationFrame(raf);}
+      }).observe(hero);
+    }
+  })();
+  var SERVICE_DATA = {
+    "fin-anio": {
+      title: "Fiesta Fin de Año",
+      desc: "Transformamos su fiesta de fin de año en un evento inolvidable, con una combinación impactante de entretenimiento, sonido, luces y efectos especiales. Integramos todos los ritmos y géneros musicales para crear una experiencia única.",
+      imgs: ["assets/fin-anio/fin-anio-1.jpg", "assets/fin-anio/fin-anio-2.jpg", "assets/shows/shows-1.jpg"],
+      includes: ["Integración de ritmos y géneros musicales", "Sonido, luces y efectos especiales", "Animación y logística integral"]
+    },
+    "produccion": {
+      title: "Producción",
+      desc: "Ofrecemos una producción integral con amplia variedad de espacios, carpas, mobiliario, decoración, tarimas y pasarelas, alineados estratégicamente con sonido e iluminación profesional. Desarrollamos montajes con altos estándares de calidad, incorporando tecnología y efectos especiales que potencian cada experiencia.",
+      imgs: ["assets/produccion/produccion-1.jpg", "assets/produccion/produccion-2.jpg", "assets/produccion/produccion-3.jpg"],
+      includes: ["Espacios, carpas, mobiliario y decoración", "Tarimas, pasarelas, sonido e iluminación", "Tecnología y efectos especiales"]
+    },
+    "shows": {
+      title: "Shows",
+      desc: "Montaje de iluminación y sonido profesional ofreciendo garantía de un espectáculo de alto nivel.",
+      imgs: ["assets/shows/shows-1.jpg", "assets/shows/shows-2.jpg", "assets/shows/shows-3.jpg"],
+      includes: ["Agrupaciones, comparsas y puesta en escena", "Iluminación y sonido profesional", "Formatos de animación y entretenimiento"]
+    },
+    "familia": {
+      title: "Día de la Familia",
+      desc: "Un espacio cuidadosamente diseñado para promover la unión y la integración familiar. A través de diversas actividades recreativas, tanto grandes como pequeños podrán participar en equipo, compartiendo experiencias y fortaleciendo la colaboración entre todos.",
+      imgs: ["assets/familia/familia-1.jpg", "assets/familia/familia-2.jpg", "assets/familia/familia-3.jpg"],
+      includes: ["Actividades para grandes y pequeños", "Participación en equipo y colaboración", "Ambientación y coordinación en campo"]
+    },
+    "outdoor": {
+      title: "Recreación Outdoor",
+      desc: "El outdoortraning potencia la capacidad que tienen las personas para trabajar en equipo, aprender y observar por medio de experiencias 100% vivenciales, teniendo como objetivo primordial: promover y mejorar la toma de decisiones, el liderazgo y la comunicación, lo anterior por medio de actividades recreativas creativas.",
+      imgs: ["assets/outdoor/outdoor-1.jpg", "assets/outdoor/outdoor-2.jpg", "assets/outdoor/outdoor-3.jpg"],
+      includes: ["Experiencias 100% vivenciales", "Toma de decisiones, liderazgo y comunicación", "Actividades recreativas creativas"]
+    },
+    "parques": {
+      title: "Parques Humano",
+      desc: "Excelente alternativa recreativa que tiene la posibilidad de integrar en un solo juego: actividades musicales, recreativas, de feria, match y deportivas, en donde la estrategia y el juego en equipo serán las condiciones básicas para lograr el objetivo final.",
+      imgs: ["assets/parques/parques-1.jpg", "assets/parques/parques-2.jpg"],
+      includes: ["Actividades musicales, recreativas, de feria, match y deportivas", "Estrategia y juego en equipo", "Circuitos adaptables al aforo"]
+    },
+    "inflables": {
+      title: "Atracciones Inflables y Mecánicas",
+      desc: "Contamos con una gran variedad de inflables para adultos y niños, cada uno con una actividad recreativa diferente, que aporta un plus a tu evento, ofreciendo diversión, dinamismo y momentos llenos de energía para todos los participantes.",
+      imgs: ["assets/inflables/inflables-1.jpg", "assets/inflables/inflables-2.jpg", "assets/inflables/inflables-3.jpg"],
+      includes: ["Inflables y atracciones para adultos y niños", "Actividades recreativas variadas", "Operación y logística en sitio"]
+    },
+    "caminatas": {
+      title: "Caminatas y Senderismo",
+      desc: "Espectacular alternativa para que los participantes disfruten de la naturaleza, respiren aire fresco y se desconecten del entorno laboral, diseñamos recorridos en espacios al aire libre que fomentan bienestar físico y mental, fortalecen la integración del grupo y ofrecen momentos de relajación y desconexión.",
+      imgs: ["assets/caminatas/caminatas-1.jpg", "assets/caminatas/caminatas-2.jpg"],
+      includes: ["Recorridos al aire libre en naturaleza", "Bienestar físico y mental", "Integración, relajación y desconexión"]
+    },
+    "alimentacion": {
+      title: "Alimentación y Parrillada",
+      desc: "Servicio de catering especializado en asados, parrilladas y buffet, ideal para eventos corporativos y celebraciones. Contamos con personal altamente capacitado y comprometido con brindar una excelente atención.",
+      imgs: ["assets/parrillada/parrillada-1.jpg", "assets/parrillada/parrillada-2.jpg", "assets/parrillada/parrillada-3.jpg"],
+      includes: ["Asados, parrilladas y buffet", "Personal capacitado y comprometido", "Logística para eventos corporativos"]
+    },
+    "fotos": {
+      title: "Experiencias Fotográficas",
+      desc: "Marcos personalizados, cabinas y activaciones visuales para eventos corporativos (Kelab Analítica, Unidossis, Meditrack, Abamia Labs y ProColombia).",
+      imgs: ["assets/fotos/fotos-1.jpg", "assets/fotos/fotos-2.jpg"],
+      includes: ["Marcos corporativos y cabinas", "Activaciones de marca", "Recuerdo instantáneo para asistentes"]
+    },
+    "sitios": {
+      title: "Sitios",
+      desc: "Locaciones campestres, carpas y montajes de mesas para eventos corporativos, cenas y encuentros sociales.",
+      imgs: ["assets/sitios/sitios-1.jpg", "assets/sitios/sitios-2.jpg", "assets/sitios/sitios-3.jpg"],
+      includes: ["Espacios campestres y carpas", "Montaje de mesas y ambientación", "Coordinación logística completa"]
+    }
+  };
+
+  var btn=document.getElementById('menuBtn'),menu=document.getElementById('menu');
+  btn.addEventListener('click',function(){
+    var open=menu.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  menu.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');}
+  });
+
+  var chips=document.querySelectorAll('.chip'),cards=document.querySelectorAll('#servicesGrid .card');
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){
+      var f=c.dataset.filter;
+      chips.forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false');});
+      cards.forEach(function(card){card.style.display=(f==='todos'||card.dataset.cat===f)?'':'none';});
+    });
+  });
+
+  var modalTok=0, EXTS=['jpg','jpeg','png','webp','JPG','JPEG','PNG'];
+  function tryLoad(img,base,i,done){
+    img.onload=function(){img.onload=img.onerror=null;if(done)done(true);};
+    img.onerror=function(){
+      i++;
+      if(i<EXTS.length){img.src=base+'.'+EXTS[i];}
+      else{img.onload=img.onerror=null;if(img.parentNode)img.parentNode.removeChild(img);if(done)done(false);}
+    };
+    img.src=base+'.'+EXTS[i];
+  }
+  function probeVideo(src,cb){
+    if(/^https?:/.test(location.protocol)&&window.fetch){
+      fetch(src,{method:'HEAD'}).then(function(r){cb(r.ok);}).catch(function(){cb(false);});
+    }else{
+      var t=document.createElement('video');
+      t.preload='metadata';
+      t.onloadedmetadata=function(){cb(true);};
+      t.onerror=function(){cb(false);};
+      t.src=src;
+    }
+  }
+  var modal=document.getElementById('serviceModal');
+  document.querySelectorAll('[data-open]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var d=SERVICE_DATA[b.dataset.open];
+      if(!d)return;
+      document.getElementById('modalTitle').textContent=d.title;
+      document.getElementById('modalDesc').textContent=d.desc;
+      var gal=document.getElementById('modalGallery');
+      gal.innerHTML='';
+      var tok=++modalTok;
+      d.imgs.forEach(function(src){
+        var img=document.createElement('img');
+        img.alt=d.title; img.decoding='async';
+        gal.appendChild(img);
+        tryLoad(img,src.replace(/\.\w+$/,''),0);
+      });
+      var m=d.imgs[0].match(/^(.*\/)(.+)-(\d+)\.\w+$/);
+      if(m){
+        var max=0;
+        d.imgs.forEach(function(x){var mm=x.match(/^(.*\/)(.+)-(\d+)\.\w+$/);if(mm&&mm[1]===m[1]&&mm[2]===m[2])max=Math.max(max,+mm[3]);});
+        var n=max+1;
+        function vids(){
+          var v=1;
+          (function nv(){
+            if(v>10||tok!==modalTok)return;
+            var src=m[1]+m[2]+'-video-'+v+'.mp4';
+            probeVideo(src,function(ok){
+              if(!ok||tok!==modalTok)return;
+              var el=document.createElement('video');
+              el.controls=true; el.preload='metadata'; el.setAttribute('playsinline','');
+              el.src=src; gal.appendChild(el); v++; nv();
+            });
+          })();
+        }
+        (function next(){
+          if(n>40||tok!==modalTok){vids();return;}
+          var p=new Image(); p.alt=d.title; p.decoding='async';
+          tryLoad(p,m[1]+m[2]+'-'+n,0,function(ok){
+            if(tok!==modalTok)return;
+            if(!ok){vids();return;}
+            gal.appendChild(p); n++; next();
+          });
+        })();
+      }
+      var inc=document.getElementById('modalIncludes');
+      inc.innerHTML='';
+      d.includes.forEach(function(item){
+        var li=document.createElement('li');
+        li.textContent=item;
+        inc.appendChild(li);
+      });
+      var qBtn=document.getElementById('modalQuoteBtn');
+      qBtn.onclick=function(){
+        document.getElementById('qServicio').value=d.title;
+        modal.close();
+      };
+      modal.showModal();
+    });
+  });
+  document.getElementById('closeModal').addEventListener('click',function(){modal.close();});
+  modal.addEventListener('close',function(){[].forEach.call(document.querySelectorAll('#modalGallery video'),function(v){v.pause();});});
+
+  document.querySelectorAll('[data-service]').forEach(function(link){
+    link.addEventListener('click',function(){
+      var sel=document.getElementById('qServicio');
+      for(var i=0;i<sel.options.length;i++){
+        if(sel.options[i].text===link.dataset.service){sel.selectedIndex=i;break;}
+      }
+    });
+  });
+
+  document.getElementById('quoteForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('qNombre').value.trim();
+    var s=document.getElementById('qServicio').value;
+    var p=document.getElementById('qPax').value||'por definir';
+    var t=document.getElementById('qNotas').value.trim();
+    var msg='Hola Mundo Genial Eventos, soy '+n+'. Quiero cotizar: '+s+' (aprox. '+p+' personas). '+t;
+    window.open('https://wa.me/573158959311?text='+encodeURIComponent(msg),'_blank','noopener');
+  });
+
+  /* ============ EFECTOS WOW ============ */
+  (function(){
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var bar=document.getElementById('progress'), nav=document.querySelector('.nav');
+    var links=[].slice.call(document.querySelectorAll('.nav ul a'));
+    var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+    function onScroll(){
+      var h=document.documentElement, max=h.scrollHeight-h.clientHeight, top=window.pageYOffset;
+      bar.style.width=(max>0?top/max*100:0)+'%';
+      nav.classList.toggle('scrolled',top>10);
+      var cur=-1;
+      secs.forEach(function(sec,i){if(sec&&sec.getBoundingClientRect().top<=140)cur=i;});
+      links.forEach(function(a,i){a.classList.toggle('active',i===cur);});
+    }
+    window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+    /* aparición al hacer scroll */
+    var sel='.panel,.card,.case-card,.prop-box,.prop-item,.logo-tile,.shot,.chip,.quote form,.quote-contacts a,.quote-visual,main h2,.logos-box h3,.hero-card';
+    var els=[].slice.call(document.querySelectorAll(sel));
+    els.forEach(function(el){
+      var idx=Array.prototype.indexOf.call(el.parentElement.children,el);
+      el.classList.add('reveal'); el.style.setProperty('--d',Math.min(idx,10)*60+'ms');
+    });
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1,rootMargin:'0px 0px -5% 0px'});
+      els.forEach(function(el){io.observe(el);});
+    }else{els.forEach(function(el){el.classList.add('in');});}
+
+    /* contadores */
+    function fmt(n,el){var t=String(Math.round(n));if(el.dataset.sep)t=t.replace(/\B(?=(\d{3})+(?!\d))/g,el.dataset.sep);return t+(el.dataset.suffix||'');}
+    function count(el){
+      var to=+el.dataset.count,t0=performance.now(),dur=1700;
+      (function step(t){var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=fmt(to*e,el);if(k<1)requestAnimationFrame(step);})(t0);
+    }
+    var cnts=[].slice.call(document.querySelectorAll('[data-count]'));
+    if(!reduce&&'IntersectionObserver' in window){
+      var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){count(e.target);io2.unobserve(e.target);}});},{threshold:.6});
+      cnts.forEach(function(el){io2.observe(el);});
+    }
+
+    /* inclinación 3D de la tarjeta del hero + luz que sigue al mouse */
+    var hc=document.querySelector('.hero-card');
+    if(hc&&!reduce&&window.matchMedia('(hover:hover)').matches){
+      hc.addEventListener('pointermove',function(e){
+        var r=hc.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+        hc.style.transform='perspective(900px) rotateY('+(x*9)+'deg) rotateX('+(-y*9)+'deg)';
+      });
+      hc.addEventListener('pointerleave',function(){hc.style.transform='';});
+    }
+    [].forEach.call(document.querySelectorAll('.panel,.card,.case-card,.prop-item'),function(el){
+      el.classList.add('spot');
+      el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px');});
+    });
+
+    /* galería: marcar fotos cargadas */
+    [].forEach.call(document.querySelectorAll('.shot'),function(f){
+      var im=f.querySelector('img');
+      function ok(){f.classList.add('has-img');}
+      if(im.complete&&im.naturalWidth>0)ok(); else im.addEventListener('load',ok);
+    });
+
+    /* visor de imágenes (lightbox) */
+    var lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img'),set=[],ix=0;
+    function show(i){ix=(i+set.length)%set.length;lbImg.src=set[ix].currentSrc||set[ix].src;lbImg.alt=set[ix].alt;lb.classList.toggle('single',set.length<2);}
+    function loaded(im){return im.complete&&im.naturalWidth>0;}
+    function openLb(imgs,cur){set=imgs.filter(loaded);var k=set.indexOf(cur);if(k<0)return;show(k);if(!lb.open)lb.showModal();}
+    document.addEventListener('click',function(e){
+      var sh=e.target.closest('.shot');
+      if(sh){var im=sh.querySelector('img');openLb([].slice.call(document.querySelectorAll('.shot img')),im);return;}
+      var mi=e.target.closest('.modal-gallery img');
+      if(mi){openLb([].slice.call(document.querySelectorAll('.modal-gallery img')),mi);}
+    });
+    lb.querySelector('.lb-close').addEventListener('click',function(){lb.close();});
+    lb.querySelector('.lb-prev').addEventListener('click',function(){show(ix-1);});
+    lb.querySelector('.lb-next').addEventListener('click',function(){show(ix+1);});
+    lb.addEventListener('click',function(e){if(e.target===lb)lb.close();});
+    lb.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(ix-1);if(e.key==='ArrowRight')show(ix+1);});
+  })();
+})();
+</script>
+</body>
+</html>

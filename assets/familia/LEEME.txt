@@ -1,0 +1,14 @@
+SERVICIO: Día de la Familia
+Carpeta: assets/familia/
+
+FOTOS (obligatorias las 1 y 2; puedes poner todas las que quieras, hasta 40):
+  familia-1.jpg   <- es la portada de la tarjeta del catalogo (y sale en la galeria visual si aplica)
+  familia-2.jpg
+  familia-3.jpg
+  familia-4.jpg ... familia-40.jpg   (aparecen solas, siempre numeradas seguidas)
+
+VIDEOS (opcional, formato MP4, hasta 10):
+  familia-video-1.mp4
+  familia-video-2.mp4 ...
+
+Consejo: fotos de ~1600 px de ancho y menos de 400 KB; videos MP4 (H.264) de menos de 25 MB.

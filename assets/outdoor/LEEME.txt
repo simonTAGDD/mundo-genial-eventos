@@ -1,0 +1,14 @@
+SERVICIO: Recreación Outdoor
+Carpeta: assets/outdoor/
+
+FOTOS (obligatorias las 1 y 2; puedes poner todas las que quieras, hasta 40):
+  outdoor-1.jpg   <- es la portada de la tarjeta del catalogo (y sale en la galeria visual si aplica)
+  outdoor-2.jpg
+  outdoor-3.jpg
+  outdoor-4.jpg ... outdoor-40.jpg   (aparecen solas, siempre numeradas seguidas)
+
+VIDEOS (opcional, formato MP4, hasta 10):
+  outdoor-video-1.mp4
+  outdoor-video-2.mp4 ...
+
+Consejo: fotos de ~1600 px de ancho y menos de 400 KB; videos MP4 (H.264) de menos de 25 MB.

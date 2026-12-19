@@ -1,0 +1,14 @@
+SERVICIO: Fiesta Fin de Año
+Carpeta: assets/fin-anio/
+
+FOTOS (obligatorias las 1 y 2; puedes poner todas las que quieras, hasta 40):
+  fin-anio-1.jpg   <- es la portada de la tarjeta del catalogo (y sale en la galeria visual si aplica)
+  fin-anio-2.jpg
+  fin-anio-3.jpg
+  fin-anio-4.jpg ... fin-anio-40.jpg   (aparecen solas, siempre numeradas seguidas)
+
+VIDEOS (opcional, formato MP4, hasta 10):
+  fin-anio-video-1.mp4
+  fin-anio-video-2.mp4 ...
+
+Consejo: fotos de ~1600 px de ancho y menos de 400 KB; videos MP4 (H.264) de menos de 25 MB.

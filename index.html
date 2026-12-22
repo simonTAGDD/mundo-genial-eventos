@@ -305,6 +305,50 @@ dialog::backdrop{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .lb-prev{left:1rem;top:50%;margin-top:-24px}
 .lb-next{right:1rem;top:50%;margin-top:-24px}
 #lightbox.single .lb-prev,#lightbox.single .lb-next{display:none}
+
+/* ===== Slider de experiencias destacadas ===== */
+.showcase{padding-block:clamp(.5rem,2vw,1.4rem) clamp(1.5rem,4vw,3rem)}
+.slider{position:relative;border-radius:28px;overflow:hidden;isolation:isolate;background:#0B1220;border:1px solid rgba(255,255,255,.12);box-shadow:0 44px 90px -40px rgba(15,23,42,.75)}
+.slides{position:relative;height:clamp(440px,52vw,600px);touch-action:pan-y}
+.slide{position:absolute;inset:0;color:#fff;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s .9s}
+.slide.active{opacity:1;visibility:visible;transition:opacity .9s ease}
+.slide-bg{position:absolute;inset:0;background:radial-gradient(circle at 82% 22%,var(--g3) 0,transparent 42%),linear-gradient(135deg,var(--g1),var(--g2))}
+.slide-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 9s ease-out}
+.slide.active .slide-bg img{transform:scale(1)}
+.slide-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,9,17,.9) 0%,rgba(6,9,17,.55) 50%,rgba(6,9,17,.08) 100%),linear-gradient(0deg,rgba(6,9,17,.75),transparent 48%)}
+.slide-fx::before,.slide-fx::after{content:"";position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.22);pointer-events:none}
+.slide-fx::before{width:44%;aspect-ratio:1;right:-7%;top:-22%;box-shadow:inset 0 0 90px rgba(255,255,255,.1)}
+.slide-fx::after{width:24%;aspect-ratio:1;right:16%;bottom:14%;border-color:rgba(253,230,138,.35)}
+.slide-num{position:absolute;right:clamp(1.2rem,3vw,2.4rem);top:clamp(.8rem,2vw,1.6rem);font:800 clamp(3.4rem,9vw,7rem)/1 var(--display);letter-spacing:-.04em;color:rgba(255,255,255,.16)}
+.slide-body{position:absolute;left:clamp(1.3rem,4vw,3.4rem);bottom:clamp(4.6rem,8vw,5.6rem);max-width:min(580px,calc(100% - 2.6rem))}
+.slide-body .tag{display:inline-block;padding:.32rem .85rem;border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.02em;background:rgba(255,255,255,.14);color:#FDE68A;border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.slide-body h3{margin:.7rem 0 .6rem;font:800 clamp(1.9rem,4.6vw,3.3rem)/1.05 var(--display);color:#fff;letter-spacing:-.01em}
+.slide-body p{margin:0;color:rgba(255,255,255,.88);font-size:clamp(.92rem,1.3vw,1.05rem);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.slide-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+.slide-actions .btn{font-family:inherit;cursor:pointer}
+.slide .btn.ghost{color:#fff;border-color:rgba(255,255,255,.7);background:transparent}
+.slide-body>*{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s var(--ease)}
+.slide.active .slide-body>*{opacity:1;transform:none}
+.slide.active .slide-body>:nth-child(1){transition-delay:.25s}
+.slide.active .slide-body>:nth-child(2){transition-delay:.4s}
+.slide.active .slide-body>:nth-child(3){transition-delay:.55s}
+.slide.active .slide-body>:nth-child(4){transition-delay:.7s}
+.slider-ui{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem clamp(1.2rem,3vw,2.4rem) 1.1rem}
+.dots{display:flex;gap:.4rem;flex:1;min-width:0}
+.dot{position:relative;flex:0 1 56px;height:22px;padding:0;border:0;background:none;cursor:pointer}
+.dot::before,.dot::after{content:"";position:absolute;left:0;right:0;top:50%;height:5px;margin-top:-2.5px;border-radius:6px}
+.dot::before{background:rgba(255,255,255,.3)}
+.dot::after{background:linear-gradient(90deg,#FCD34D,#F59E0B);transform:scaleX(0);transform-origin:left}
+.dot.done::after{transform:scaleX(1)}
+.dot.active::after{animation:dotfill var(--dur,6500ms) linear forwards}
+.slider.paused .dot.active::after{animation-play-state:paused}
+@keyframes dotfill{to{transform:scaleX(1)}}
+.arrows{display:flex;gap:.5rem}
+.arrow{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.38);background:rgba(255,255,255,.12);color:#fff;font:700 1.5rem/1 var(--display);cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .2s,color .2s,transform .2s}
+.arrow.pp{font-size:.75rem;letter-spacing:-.1em}
+.arrow:hover{background:var(--oro);color:#0F172A;border-color:transparent;transform:scale(1.08)}
+@media (prefers-reduced-motion:reduce){.dot.active::after{animation:none;transform:scaleX(1)}.slide-bg img{transition:none;transform:none}.slide-body>*{transition:none}}
+@media (max-width:640px){.slides{height:520px}.slide-body{bottom:5rem}.slide-actions .btn{padding:.7rem 1.1rem;font-size:.9rem}.arrow{width:40px;height:40px}.arrows{gap:.35rem}}
 </style>
 </head>
 <body>
@@ -357,6 +401,107 @@ dialog::backdrop{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 </section>
 
 <div class="ribbon-wrap" aria-hidden="true"><div class="ribbon"><div class="ribbon-track"><span>Fiesta Fin de Año</span><i>✦</i><span>Producción</span><i>✦</i><span>Shows</span><i>✦</i><span>Día de la Familia</span><i>✦</i><span>Recreación Outdoor</span><i>✦</i><span>Parques Humano</span><i>✦</i><span>Atracciones Inflables y Mecánicas</span><i>✦</i><span>Caminatas y Senderismo</span><i>✦</i><span>Alimentación y Parrillada</span><i>✦</i><span>Experiencias Fotográficas</span><i>✦</i><span>Sitios</span><i>✦</i><span>Fiesta Fin de Año</span><i>✦</i><span>Producción</span><i>✦</i><span>Shows</span><i>✦</i><span>Día de la Familia</span><i>✦</i><span>Recreación Outdoor</span><i>✦</i><span>Parques Humano</span><i>✦</i><span>Atracciones Inflables y Mecánicas</span><i>✦</i><span>Caminatas y Senderismo</span><i>✦</i><span>Alimentación y Parrillada</span><i>✦</i><span>Experiencias Fotográficas</span><i>✦</i><span>Sitios</span><i>✦</i></div></div></div>
+
+<section class="showcase" id="destacados" aria-label="Experiencias destacadas">
+  <div class="wrap">
+    <div class="slider" role="region" aria-roledescription="carrusel" aria-label="Experiencias destacadas" tabindex="0">
+      <div class="slides">
+      <article class="slide active" role="group" aria-roledescription="diapositiva" aria-label="1 de 6" style="--g1:#0F172A;--g2:#6D28D9;--g3:#F59E0B">
+        <div class="slide-bg"><img src="assets/fin-anio/fin-anio-1.jpg" alt="Fiesta Fin de Año" onerror="this.remove()"></div>
+        <div class="slide-fx" aria-hidden="true"></div>
+        <span class="slide-num" aria-hidden="true">01</span>
+        <div class="slide-body">
+          <span class="tag">Producción y Shows</span>
+          <h3>Fiesta Fin de Año</h3>
+          <p>Transformamos su fiesta de fin de año en un evento inolvidable, con una combinación impactante de entretenimiento, sonido, luces y efectos especiales. Integramos todos los ritmos y géneros musicales para crear una experiencia única.</p>
+          <div class="slide-actions">
+            <button class="btn" type="button" data-open="fin-anio">Ver galería y detalle</button>
+            <a class="btn ghost" href="#cotizar" data-service="Fiesta Fin de Año">Cotizar →</a>
+          </div>
+        </div>
+      </article>
+      <article class="slide" role="group" aria-roledescription="diapositiva" aria-label="2 de 6" style="--g1:#052E2B;--g2:#0F6CBD;--g3:#FCD34D">
+        <div class="slide-bg"><img src="assets/outdoor/outdoor-1.jpg" alt="Recreación Outdoor" loading="lazy" onerror="this.remove()"></div>
+        <div class="slide-fx" aria-hidden="true"></div>
+        <span class="slide-num" aria-hidden="true">02</span>
+        <div class="slide-body">
+          <span class="tag">Recreación</span>
+          <h3>Recreación Outdoor</h3>
+          <p>El outdoortraning potencia la capacidad que tienen las personas para trabajar en equipo, aprender y observar por medio de experiencias 100% vivenciales, teniendo como objetivo primordial: promover y mejorar la toma de decisiones, el liderazgo y la comunicación, lo anterior por medio de actividades recreativas creativas.</p>
+          <div class="slide-actions">
+            <button class="btn" type="button" data-open="outdoor">Ver galería y detalle</button>
+            <a class="btn ghost" href="#cotizar" data-service="Recreación Outdoor">Cotizar →</a>
+          </div>
+        </div>
+      </article>
+      <article class="slide" role="group" aria-roledescription="diapositiva" aria-label="3 de 6" style="--g1:#0F172A;--g2:#BE185D;--g3:#38BDF8">
+        <div class="slide-bg"><img src="assets/shows/shows-1.jpg" alt="Shows" loading="lazy" onerror="this.remove()"></div>
+        <div class="slide-fx" aria-hidden="true"></div>
+        <span class="slide-num" aria-hidden="true">03</span>
+        <div class="slide-body">
+          <span class="tag">Producción y Shows</span>
+          <h3>Shows</h3>
+          <p>Montaje de iluminación y sonido profesional ofreciendo garantía de un espectáculo de alto nivel para empresas, agrupaciones, comparsas y celebraciones.</p>
+          <div class="slide-actions">
+            <button class="btn" type="button" data-open="shows">Ver galería y detalle</button>
+            <a class="btn ghost" href="#cotizar" data-service="Shows">Cotizar →</a>
+          </div>
+        </div>
+      </article>
+      <article class="slide" role="group" aria-roledescription="diapositiva" aria-label="4 de 6" style="--g1:#0F172A;--g2:#0F6CBD;--g3:#F59E0B">
+        <div class="slide-bg"><img src="assets/familia/familia-1.jpg" alt="Día de la Familia" loading="lazy" onerror="this.remove()"></div>
+        <div class="slide-fx" aria-hidden="true"></div>
+        <span class="slide-num" aria-hidden="true">04</span>
+        <div class="slide-body">
+          <span class="tag">Recreación</span>
+          <h3>Día de la Familia</h3>
+          <p>Un espacio cuidadosamente diseñado para promover la unión y la integración familiar. A través de diversas actividades recreativas, tanto grandes como pequeños podrán participar en equipo, compartiendo experiencias y fortaleciendo la colaboración entre todos.</p>
+          <div class="slide-actions">
+            <button class="btn" type="button" data-open="familia">Ver galería y detalle</button>
+            <a class="btn ghost" href="#cotizar" data-service="Día de la Familia">Cotizar →</a>
+          </div>
+        </div>
+      </article>
+      <article class="slide" role="group" aria-roledescription="diapositiva" aria-label="5 de 6" style="--g1:#052E16;--g2:#15803D;--g3:#FDE68A">
+        <div class="slide-bg"><img src="assets/parques/parques-1.jpg" alt="Parques Humano" loading="lazy" onerror="this.remove()"></div>
+        <div class="slide-fx" aria-hidden="true"></div>
+        <span class="slide-num" aria-hidden="true">05</span>
+        <div class="slide-body">
+          <span class="tag">Recreación</span>
+          <h3>Parques Humano</h3>
+          <p>Excelente alternativa recreativa que tiene la posibilidad de integrar en un solo juego: actividades musicales, recreativas, de feria, match y deportivas, en donde la estrategia y el juego en equipo serán las condiciones básicas para lograr el objetivo final.</p>
+          <div class="slide-actions">
+            <button class="btn" type="button" data-open="parques">Ver galería y detalle</button>
+            <a class="btn ghost" href="#cotizar" data-service="Parques Humano">Cotizar →</a>
+          </div>
+        </div>
+      </article>
+      <article class="slide" role="group" aria-roledescription="diapositiva" aria-label="6 de 6" style="--g1:#1E1B4B;--g2:#EA580C;--g3:#38BDF8">
+        <div class="slide-bg"><img src="assets/inflables/inflables-1.jpg" alt="Atracciones Inflables y Mecánicas" loading="lazy" onerror="this.remove()"></div>
+        <div class="slide-fx" aria-hidden="true"></div>
+        <span class="slide-num" aria-hidden="true">06</span>
+        <div class="slide-body">
+          <span class="tag">Recreación</span>
+          <h3>Atracciones Inflables y Mecánicas</h3>
+          <p>Contamos con una gran variedad de inflables para adultos y niños, cada uno con una actividad recreativa diferente, que aporta un plus a tu evento, ofreciendo diversión, dinamismo y momentos llenos de energía para todos los participantes.</p>
+          <div class="slide-actions">
+            <button class="btn" type="button" data-open="inflables">Ver galería y detalle</button>
+            <a class="btn ghost" href="#cotizar" data-service="Atracciones Inflables y Mecánicas">Cotizar →</a>
+          </div>
+        </div>
+      </article>
+      </div>
+      <div class="slider-ui">
+        <div class="dots"><button class="dot" type="button" aria-label="Ir a la diapositiva 1"></button><button class="dot" type="button" aria-label="Ir a la diapositiva 2"></button><button class="dot" type="button" aria-label="Ir a la diapositiva 3"></button><button class="dot" type="button" aria-label="Ir a la diapositiva 4"></button><button class="dot" type="button" aria-label="Ir a la diapositiva 5"></button><button class="dot" type="button" aria-label="Ir a la diapositiva 6"></button></div>
+        <div class="arrows">
+          <button class="arrow pp" type="button" aria-label="Pausar presentación">❚❚</button>
+          <button class="arrow prev" type="button" aria-label="Diapositiva anterior">‹</button>
+          <button class="arrow next" type="button" aria-label="Diapositiva siguiente">›</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section id="quienes-somos">
   <div class="wrap">
@@ -1169,7 +1314,7 @@ dialog::backdrop{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
     window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
 
     /* aparición al hacer scroll */
-    var sel='.panel,.card,.case-card,.prop-box,.prop-item,.logo-tile,.shot,.chip,.quote form,.quote-contacts a,.quote-visual,main h2,.logos-box h3,.hero-card';
+    var sel='.panel,.card,.case-card,.prop-box,.prop-item,.logo-tile,.shot,.chip,.quote form,.quote-contacts a,.quote-visual,main h2,.logos-box h3,.hero-card,.slider';
     var els=[].slice.call(document.querySelectorAll(sel));
     els.forEach(function(el){
       var idx=Array.prototype.indexOf.call(el.parentElement.children,el);
@@ -1229,6 +1374,57 @@ dialog::backdrop{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
     lb.querySelector('.lb-next').addEventListener('click',function(){show(ix+1);});
     lb.addEventListener('click',function(e){if(e.target===lb)lb.close();});
     lb.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(ix-1);if(e.key==='ArrowRight')show(ix+1);});
+  })();
+
+  /* ===== Slider ===== */
+  (function(){
+    var sl=document.querySelector('.slider'); if(!sl) return;
+    var slides=[].slice.call(sl.querySelectorAll('.slide')), dots=[].slice.call(sl.querySelectorAll('.dot'));
+    var pp=sl.querySelector('.pp'), cur=0, userPaused=false;
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function go(i){
+      cur=(i+slides.length)%slides.length;
+      slides.forEach(function(el,k){
+        var on=k===cur; el.classList.toggle('active',on);
+        el.setAttribute('aria-hidden',on?'false':'true'); el.inert=!on;
+      });
+      dots.forEach(function(d,k){
+        d.classList.remove('active','done'); void d.offsetWidth;
+        if(k<cur)d.classList.add('done'); else if(k===cur)d.classList.add('active');
+        d.setAttribute('aria-current',k===cur?'true':'false');
+      });
+    }
+    dots.forEach(function(d,k){
+      d.addEventListener('click',function(){go(k);});
+      d.addEventListener('animationend',function(){if(k===cur)go(cur+1);});
+    });
+    sl.querySelector('.prev').addEventListener('click',function(){go(cur-1);});
+    sl.querySelector('.next').addEventListener('click',function(){go(cur+1);});
+    var hover=false,focus=false,offscreen=false,hidden=false;
+    function sync(){sl.classList.toggle('paused',userPaused||hover||focus||offscreen||hidden);}
+    pp.addEventListener('click',function(){
+      userPaused=!userPaused; pp.textContent=userPaused?'▶':'❚❚';
+      pp.setAttribute('aria-label',userPaused?'Reanudar presentación':'Pausar presentación'); sync();
+    });
+    sl.addEventListener('mouseenter',function(){hover=true;sync();});
+    sl.addEventListener('mouseleave',function(){hover=false;sync();});
+    sl.addEventListener('focusin',function(){focus=true;sync();});
+    sl.addEventListener('focusout',function(){focus=false;sync();});
+    document.addEventListener('visibilitychange',function(){hidden=document.hidden;sync();});
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){offscreen=!es[0].isIntersecting;sync();},{threshold:.25}).observe(sl);
+    }
+    sl.addEventListener('keydown',function(e){
+      if(e.key==='ArrowLeft')go(cur-1); if(e.key==='ArrowRight')go(cur+1);
+    });
+    var x0=null,box=sl.querySelector('.slides');
+    box.addEventListener('pointerdown',function(e){if(e.target.closest('a,button'))return;x0=e.clientX;});
+    box.addEventListener('pointerup',function(e){
+      if(x0===null)return; var dx=e.clientX-x0; x0=null;
+      if(Math.abs(dx)>50)go(dx<0?cur+1:cur-1);
+    });
+    box.addEventListener('pointercancel',function(){x0=null;});
+    go(0);
   })();
 })();
 </script>
